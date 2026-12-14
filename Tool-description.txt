@@ -1,0 +1,30 @@
+Tool description and text :
+
+Insurance Claim Assistant Agent has one tool attached to its AI Agent.
+
+Tool name: update_claim_status
+Node type: Google Sheets Tool (Update Row)
+
+Tool description, as set in the node:
+
+Call this tool exactly once per claim, after you have decided the status using the rules. It updates the existing row in the Claim Cost sheet whose Claim Number matches, setting the Status and Agent Inference columns. Inputs: claimNumber = the exact Claim Number given in the prompt (copy it character for character, never a policy or vehicle number); status = exactly one of “On Hold”, “In Review”, “In Progress”; agentInference = the exact inference text from the matching rule. Do not call it to read data, and do not call it again after a successful update.
+
+Inputs the agent fills in:
+
+Input - claimNumber
+Sheet column - Claim Number (used to find the row)	
+Description - The exact Claim Number of the claim being reviewed
+
+Input - Status	
+Sheet column - Claim status
+Description - exactly one of On Hold, In Review, In Progress
+
+Input - AgentInference
+Sheet column - Agent Inference
+Description - Agent Inference	Short reason for the status
+
+Where it writes: the “Claim File Dec 2026” spreadsheet, “Claim Cost” sheet.
+
+
+
+
